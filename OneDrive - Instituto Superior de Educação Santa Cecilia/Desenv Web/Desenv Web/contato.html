@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/contato.css">
+
+</head>
+
+<body>
+    <h1>Contato</h1>
+
+    <form method="post" action="https://professores.unisanta.br/sobrino/scripts/mostra-v2.php"> 
+        <!-- form usada para agrupar informacoes de um formulario , method pode ser post e get(aparece na url) , action para onde ela vai -->
+        
+        <label for="e-mail">E-mail </label>
+        <!-- label serve para descrever o campo de entrada , for usada para ligar com input el tem q ser igual o id-->
+        <input type="email" name="e-mail" id="e-mail" >
+        <!-- input oqu eo usuario vai digitar , o atribito e usado para enviar dados , id e o endereco -->
+
+        <label for="cpf">CPF </label>
+        <input type="text" name="cpf" id="cpf" data-mask="000.000.000-00" data-mask-validation="cpf">
+        
+            <label for="data-de-nascimento">Data de Nascimento</label>
+            <input type="date" name="data-de-nascimento" id="data-de-nascimento" required>
+         
+            <label for="telefone">Telefone</label>
+            <input type="tel" name="telefone" id="telefone" data-mask="(00) 00000-0000" data-mask-prefix="+55 ">
+            <!-- formataco do masky -->
+         
+                <label for="mensagem">Mensagem</label>
+                <textarea name="mensagem" id="mensagem" ></textarea>
+            
+                <label for="cidades">Cidades</label>
+                <select name="cidades" id="cidades" required>
+                    <option value=""></option>
+                    <option value="BT">Bertioga</option>
+                    <option value="CB">Cubatão</option>
+                    <option value="GR">Guarujá</option>
+                    <option value="IT">Itanhaém</option>
+                    <option value="MG">Mongaguá</option>
+                    <option value="PR">Peruíbe</option>
+                    <option value="PG">Praia Grande</option>
+                    <option value="ST">Santos</option>  
+                    <option value="SV">São Vicente</option>
+                </select>      
+
+            <fieldset>
+                <legend>Você é aluno da unisanta</legend>
+
+                <input type="radio" name="aluno" value="S" id="aluno-s" required>
+                <label for="aluno-s">Sim</label>
+ 
+                <input type="radio" name="aluno" value="N" id="aluno-n">
+                <label for="aluno-n">Não</label>
+
+            </fieldset>     
+
+            <fieldset>
+                <legend>Quais são saus linguagens favoritas?</legend>
+
+                <input type="checkbox" name="Linguagem[]" value="C#" id="Linguagem-C#">
+                <label for="Linguagem-C#">C#</label>
+
+                <input type="checkbox" name="Linguagem[]" value="JV" id="Linguagem-JV">
+                <label for="Linguagem-JV">Java</label>
+
+                <input type="checkbox" name="Linguagem[]" value="PY" id="Linguagem-PY">
+                <label for="Linguagem-PY">Python</label>
+
+                <input type="checkbox" name="Linguagem[]" value="JS" id="Linguagem-JS">
+                <label for="Linguagem-JS">JavaScript</label>
+
+            </fieldset>
+
+            <!-- fieldset Agrupa vários campos relacionados dentro do formulário  -->
+            <!-- tem um legend para descrever o grupo  -->
+
+                <button type="submit">Enviar</button>
+       
+    </form>
+
+    <script src="dist/masky.min.js"></script>
+    <!-- esse masky e uma biblioteca para telefone e cpf -->
+
+</body>
+</html>
